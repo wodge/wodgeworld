@@ -1,0 +1,15 @@
+services:
+  wodgeworld:
+    build: .
+    restart: unless-stopped
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.wodgeworld.rule=Host(`wodgeworld.com`)"
+      - "traefik.http.routers.wodgeworld.entrypoints=websecure"
+      - "traefik.http.routers.wodgeworld.tls.certresolver=letsencrypt"
+
+networks:
+  web:
+    external: true
